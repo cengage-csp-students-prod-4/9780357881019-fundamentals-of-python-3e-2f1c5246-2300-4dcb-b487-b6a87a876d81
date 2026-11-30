@@ -3,10 +3,10 @@ Status: PASSED!
 Check: 1
 Test: The `__eq__` method returns `True` when two equal student objects are compared.
 Reason: None
-Timestamp: 2026-11-30 18:32:13.339814
+Timestamp: 2026-11-30 19:10:54.239542
 
 Status: PASSED!
 Check: 2
 Test: The `__eq__` method returns `False` when two unequal student objects are compared.
 Reason: None
-Timestamp: 2026-11-30 18:32:13.340023
+Timestamp: 2026-11-30 19:10:54.239762

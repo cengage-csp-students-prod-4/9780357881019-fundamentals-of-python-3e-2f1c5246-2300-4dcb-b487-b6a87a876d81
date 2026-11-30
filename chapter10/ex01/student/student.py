@@ -67,3 +67,17 @@ def main():
     ben = Student("Ben", 9)
     ben1 = Student("Ben", 5)
     daisy = Student("Daisy", 7)
+
+    print("False:", ben == daisy)
+    print("True:", ben == ben1)
+    print("True:", ben < daisy)
+    print("False:", ben != ben1)
+    print("True:", ben < daisy)
+    print("True:", daisy >= ben)
+    print("True:", ben >= ben1)
+    print("True:", ben != daisy)
+    print("True:", daisy > ben)
+    print("True:", ben <= daisy)
+
+if __name__ == "__main__":
+    main()
