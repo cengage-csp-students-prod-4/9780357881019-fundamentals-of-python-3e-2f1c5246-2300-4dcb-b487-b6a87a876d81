@@ -12,7 +12,7 @@ class Student(object):
         to 0."""
         self.name = name
         self.scores = []
-        for count in range(number):
+        for _ in range(number):
             self.scores.append(0)
 
     def getName(self):
@@ -35,8 +35,35 @@ class Student(object):
         """Returns the highest score."""
         return max(self.scores)
 
+    def __eq__(self, other):
+        """Returns True/False whether two Student 
+        objects are equal"""
+        if self is other:
+            return True
+        elif type(self) != type(other):
+            return False
+        else:
+            return self.name == other.name
+
+    def __lt__(self, other):
+        """Returns True/False whether the first Student
+        object is Less Than another Student object"""
+        return self.name < other.name
+
+    def __ge__(self, other):
+        """Returns True/False whether the first Student
+        object is Greater Than or Equal To another Student
+        object"""
+        return self.name >= other.name
+
     def __str__(self):
         """Returns the string representation of the
         student."""
         return "Name: " + self.name + "\nScores: " + \
                ", ".join(map(str, self.scores))
+
+
+def main():
+    ben = Student("Ben", 9)
+    ben1 = Student("Ben", 5)
+    daisy = Student("Daisy", 7)
