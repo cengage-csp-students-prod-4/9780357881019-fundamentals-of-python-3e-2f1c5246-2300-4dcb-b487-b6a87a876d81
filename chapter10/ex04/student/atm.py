@@ -8,6 +8,7 @@ balances.
 from breezypythongui import EasyFrame
 from bank import Bank, createBank
 
+
 class ATM(EasyFrame):
     """Represents an ATM window.
     The window tracks the bank and the current account.
@@ -20,6 +21,7 @@ class ATM(EasyFrame):
         # Create refernces to the data model.
         self.bank = bank
         self.account = None
+        self.loginAttempts = 0
         # Create and add the widgets to the window."""
         self.nameLabel = self.addLabel(row = 0, column = 0,
                                        text = "Name")
@@ -53,23 +55,36 @@ class ATM(EasyFrame):
         self.loginButton = self.addButton(row = 3, column = 2,
                                           text = "Login",
                                           command = self.login)
- 
+
     def login(self):
         """Attempts to login the customer.  If successful,
         enables the buttons, including logout."""
+        self.loginAttempts += 1
         name = self.nameField.getText()
         pin = self.pinField.getText()
         self.account = self.bank.get(name, pin)
         if self.account:
+            self.loginAttempts = 0
             self.statusField.setText("Hello, " + name + "!")
             self.balanceButton["state"] = "normal"
             self.depositButton["state"] = "normal"
             self.withdrawButton["state"] = "normal"
             self.loginButton["text"] = "Logout"
             self.loginButton["command"] = self.logout
+        elif self.loginAttempts == 3:
+            self.loginButton["state"] = "disabled"
+            self.messageBox(
+                title = "WARNING!",
+                message = "You have failed to login 3 times in a row.\n" \
+                    "To prevent fraud, the police will be called."
+            )
+            self.statusField.setText("ATM Locked!")
+            self.nameField.setText("")
+            self.pinField.setText("")
+            self.amountField.setNumber(0.0)
         else:
             self.statusField.setText("Name and pin not found!")
-            
+
     def logout(self):
         """Logs the cusomer out, clears the fields, disables the
         buttons, and enables login."""
@@ -98,8 +113,8 @@ class ATM(EasyFrame):
         if not message:
             self.statusField.setText("Deposit successful")
         else:
-           self.statusField.setText(message)
-        
+            self.statusField.setText(message)
+
     def withdraw(self):
         """Attempts a withdrawal. If not successful, displays
         error message in statusfield; otherwise, announces
@@ -109,8 +124,9 @@ class ATM(EasyFrame):
         if not message:
             self.statusField.setText("Withdrawal successful")
         else:
-           self.statusField.setText(message)
-        
+            self.statusField.setText(message)
+
+
 def main(fileName = None):
     """Creates the bank with the optional file name,
     wraps the window around it, and opens the window.
@@ -122,6 +138,7 @@ def main(fileName = None):
     print(bank)
     atm = ATM(bank)
     atm.mainloop()
+
 
 if __name__ == "__main__":
     main()
