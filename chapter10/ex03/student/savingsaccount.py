@@ -4,6 +4,7 @@ Programming Exercise 10.3
 This module defines the SavingsAccount class.
 """
 
+
 class SavingsAccount:
     """This class represents a savings account
     with the owner's name, PIN, and balance."""
@@ -16,8 +17,8 @@ class SavingsAccount:
         self.balance = balance
 
     def __str__(self):
-        result =  'Name:    ' + self.name + '\n' 
-        result += 'PIN:     ' + self.pin + '\n' 
+        result = 'Name:    ' + self.name + '\n'
+        result += 'PIN:     ' + self.pin + '\n'
         result += 'Balance: ' + str(self.balance)
         return result
 
@@ -60,8 +61,10 @@ class SavingsAccount:
 
     def __eq__(self, other):
         """Returns True if names are equal or False otherwise."""
-        if self is other: return True
-        if type(self) != type(other): return False
+        if self is other:
+            return True
+        if type(self) != type(other):
+            return False
         return self.name == other.name
 
     def __lt__(self, other):

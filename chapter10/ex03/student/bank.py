@@ -7,6 +7,7 @@ import pickle
 import random
 from savingsaccount import SavingsAccount
 
+
 class Bank:
     """This class represents a bank as a collection of savings accounts.
     An optional file name is also associated
@@ -35,7 +36,8 @@ class Bank:
 
     def __str__(self):
         """Returns the string representation of the bank."""
-        return "\n".join(map(str, self.accounts.values()))
+        sortedAccounts = sorted(self.accounts.values())
+        return "\n".join(map(str, sortedAccounts))
 
     def makeKey(self, name, pin):
         """Returns a key for the account."""
@@ -86,6 +88,8 @@ class Bank:
         fileObj.close()
 
 # Functions for testing
+
+
 def createBank(numAccounts = 1):
     """Returns a new bank with the given number of 
     accounts."""
@@ -99,6 +103,7 @@ def createBank(numAccounts = 1):
         bank.add(SavingsAccount(name, str(pinNumber), balance))
     return bank
 
+
 def testBank(number = 0):
     """Returns a bank with the specified number of accounts and/or
     the accounts loaded from the specified file name."""
@@ -109,12 +114,14 @@ def testBank(number = 0):
                                 100.00))
     return bank
 
+
 def main(number = 10, fileName = None):
     """Creates and prints a bank, either from
     the optional file name argument or from the optional
     number."""
     bank = testBank(9)
     print(bank)
+
 
 if __name__ == "__main__":
     main()
