@@ -1,0 +1,12 @@
+
+Status: PASSED!
+Check: 1
+Test: The `Card` class contains the `turn` method
+Reason: None
+Timestamp: 2026-12-07 05:56:55.351159
+
+Status: PASSED!
+Check: 2
+Test: The `turn` method turns the card over.
+Reason: None
+Timestamp: 2026-12-07 05:56:55.351337
