@@ -1,0 +1,7 @@
+
+Status: FAILED!
+Check: 1
+Test: The `rollDice` method should return a random tuple of numbers between 1 and 6.
+Reason: The `rollDice` method does not return a random tuple of numbers between 1 and 6.
+Error : AssertionError - Assertion failed: The `rollDice` method does not return a random tuple of numbers between 1 and 6.
+Timestamp: 2026-12-07 03:19:37.518720
