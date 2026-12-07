@@ -1,0 +1,12 @@
+
+Status: PASSED!
+Check: 1
+Test: The `Card` class contains the `faceup` attribute.
+Reason: None
+Timestamp: 2026-12-07 05:56:49.636758
+
+Status: PASSED!
+Check: 2
+Test: The `faceup` attribute defaults to `False`.
+Reason: None
+Timestamp: 2026-12-07 05:56:49.636932

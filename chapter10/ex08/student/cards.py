@@ -16,6 +16,7 @@ class Card(object):
         """Creates a card with the given rank and suit."""
         self.rank = rank
         self.suit = suit
+        self.faceup = False
         
     def __str__(self):
         """Returns the string representation of a card."""
@@ -30,6 +31,12 @@ class Card(object):
         else:
             rank = self.rank
         return str(rank) + " of " + self.suit
+    
+    def turn(self):
+        if not self.faceup:
+            self.faceup = True
+        else:
+            self.faceup = False
 
 import random
 
@@ -70,14 +77,17 @@ class Deck(object):
 def main():
     """A simple test."""
     deck = Deck()
-    print("A new deck:")
+    print("A new deck, cards face down:")
     while len(deck) > 0:
-        print(deck.deal())
+        card = deck.deal()
+        print(card, card.faceup)
     deck = Deck()
     deck.shuffle()
-    print("A deck shuffled once:")
+    print("A deck shuffled once, cards face up:")
     while len(deck) > 0:
-        print(deck.deal())
+        card = deck.deal()
+        card.turn()
+        print(card, card.faceup)
 
 if __name__ == "__main__":
     main()
