@@ -1,4 +1,3 @@
-# Write your code here
 """
 File: pc.py
 Programming Exercise 12.1
