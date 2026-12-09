@@ -27,11 +27,17 @@ class Student(object):
    
     def getAverageScore(self):
         """Returns the average score."""
-        return sum(self.scores) / len(self.scores)
+        if not self.scores:
+            return 0
+        else:
+            return sum(self.scores) / len(self.scores)
     
     def getHighScore(self):
         """Returns the highest score."""
-        return max(self.scores)
+        if not self.scores:
+            return 0
+        else:
+            return max(self.scores)
  
     def __str__(self):
         """Returns the string representation of the student."""
