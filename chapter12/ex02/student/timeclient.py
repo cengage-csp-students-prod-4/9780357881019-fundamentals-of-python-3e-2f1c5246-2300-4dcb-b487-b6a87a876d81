@@ -21,4 +21,4 @@ try:
     print(dayAndTime)
     server.close()                                      # Close the connection
 except ConnectionRefusedError:
-    print("Error connecting to the server.")
+    print("Error connecting to the server")
