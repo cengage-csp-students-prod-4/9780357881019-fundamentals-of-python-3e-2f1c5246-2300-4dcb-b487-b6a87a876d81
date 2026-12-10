@@ -26,11 +26,11 @@ class ThreadSafeSavingsAccount:
 
     def getName(self):
         """Returns the current name."""
-         return self.cell.read(lambda account: account.getName())
+        return self.cell.read(lambda account: account.getName())
 
     def getPin(self):
         """Returns the current pin."""
-         return self.cell.read(lambda account: account.getPin())
+        return self.cell.read(lambda account: account.getPin())
 
     def deposit(self, amount):
         """If the amount is valid, adds it
@@ -38,4 +38,18 @@ class ThreadSafeSavingsAccount:
         otherwise, returns an error message."""
         return self.cell.write(lambda account: account.deposit(amount))
 
-    # Other methods are exercises
+    def withdraw(self, amount):
+        """If the amount is valid, subtracts it
+        from the balance and returns None;
+        otherwise, returns an error message."""
+        return self.cell.write(lambda account: account.withdraw(amount))
+
+    def computeInterest(self):
+        """Computes, deposits, and returns the interest."""
+        return self.cell.write(lambda account: account.computeInterest())
+
+    def getAccount(self):
+        """Returns the plain savings account inside the cell,
+        used by the bank when it pickles the accounts to a file
+        since the conditions in the cell can't be pickled."""
+        return self.cell.read(lambda account: account)
