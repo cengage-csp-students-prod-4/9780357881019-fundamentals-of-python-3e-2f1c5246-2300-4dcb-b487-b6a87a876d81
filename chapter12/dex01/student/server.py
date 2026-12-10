@@ -4,10 +4,11 @@ File: server.py
 from socket import *
 from codecs import decode
 HOST = "localhost"
-PORT = 6000
+PORT = 5000
 ADDRESS = (HOST, PORT)
 server = socket(AF_INET, SOCK_STREAM)
 server.bind(ADDRESS)
+server.listen(5)
 """
 File: client.py
 """
