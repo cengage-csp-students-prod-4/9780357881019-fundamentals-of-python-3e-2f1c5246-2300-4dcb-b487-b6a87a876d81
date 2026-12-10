@@ -1,20 +1,24 @@
 """
 File: readersandwriters.py
-Demonstrates shared data synchonization for the readers and writers
-problem.
-To be completed in the programing projects.
+Programming Exercise 12.7
+
+Demonstrates shared data synchronization for the readers and writers
+problem.  Reader threads get the value of a shared Counter object and
+writer threads increment it, using a SharedCell to keep them in sync.
 """
 
-import time, random
+import time
+import random
 from threading import Thread
 from sharedcell import SharedCell
 from counter import Counter
+
 
 class Writer(Thread):
     """Increments a counter in a shared cell."""
 
     def __init__(self, cell, number):
-        Thread.__init__(self, name = "Writer" + str(number))
+        Thread.__init__(self, name="Writer" + str(number))
         self.cell = cell
 
     def run(self):
@@ -22,16 +26,17 @@ class Writer(Thread):
         the counter in the cell."""
         print("%s starting up" % self.name)
         time.sleep(random.randint(1, 4))
-        # write, using counter's increment
-        # value = ?
-        print("%s is done incrementing to %d" % \
+        # Write to the cell, using the counter's increment
+        value = self.cell.write(lambda counter: counter.increment())
+        print("%s is done incrementing to %d" %
               (self.name, value))
+
 
 class Reader(Thread):
     """Reads the value of a counter in a shared cell."""
 
     def __init__(self, cell, number):
-        Thread.__init__(self, name = "Reader" + str(number))
+        Thread.__init__(self, name="Reader" + str(number))
         self.cell = cell
 
     def run(self):
@@ -39,9 +44,10 @@ class Reader(Thread):
         the value of the counter in the cell."""
         print("%s starting up" % self.name)
         time.sleep(random.randint(1, 4))
-        # read, using counter's getValue
-        # value = ?
+        # Read from the cell, using the counter's getValue
+        value = self.cell.read(lambda counter: counter.getValue())
         print("%s is done getting %d" % (self.name, value))
+
 
 def main():
     """Creates a shared cell on a Counter object, and reader and
@@ -58,6 +64,7 @@ def main():
     print("Starting the threads.")
     for thread in threads:
         thread.start()
-    
+
+
 if __name__ == "__main__":
     main()

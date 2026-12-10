@@ -7,10 +7,11 @@ read and other writers can write. Also supports concurrent reading.
 
 from threading import Condition
 
+
 class SharedCell(object):
     """Synchronizes readers and writers around shared data,
     to support thread-safe reading and writing."""
-    
+
     def __init__(self, data):
         """Sets up the conditions and count of active readers."""
         self.data = data
@@ -29,7 +30,7 @@ class SharedCell(object):
             self.okToRead.wait()
         self.readerCount += 1
         self.okToRead.notify()
-        
+
     def endRead(self):
         """Notifies a waiting writer if there are
         no active readers."""
@@ -59,7 +60,7 @@ class SharedCell(object):
             self.okToWrite.notify()
         self.okToRead.release()
         self.okToWrite.release()
-        
+
     def read(self, readerFunction):
         """Observe the data in the shared cell."""
         self.beginRead()

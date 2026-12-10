@@ -2,6 +2,7 @@
 File: counter.py
 """
 
+
 class Counter(object):
     """Models a counter."""
 
@@ -15,12 +16,12 @@ class Counter(object):
         """Returns the counter to 0."""
         self.value = 0
 
-    def increment(self, amount = 1):
+    def increment(self, amount=1):
         """Adds amount to the counter."""
         self.value += amount
         return self.value
 
-    def decrement(self, amount = 1):
+    def decrement(self, amount=1):
         """Subtracts amount from the counter."""
         self.value -= amount
 
@@ -35,7 +36,8 @@ class Counter(object):
 
     def __eq__(self, other):
         """Returns True if self equals other or False otherwise."""
-        if self is other: return True
-        if type(self) != type(other): return False
-        return self.value == other._value
-                
+        if self is other:
+            return True
+        if type(self) != type(other):
+            return False
+        return self.value == other.value
