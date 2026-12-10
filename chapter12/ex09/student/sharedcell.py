@@ -10,12 +10,25 @@ beginRead, endRead, beginWrite, and endWrite.
 
 from threading import Condition
 
+
 class SharedCell(object):
     """Synchronizes readers and writers around shared data,
     with specific protocols determined by subclasses."""
-    
+
     def __init__(self, data):
         """Sets up the data."""
         self.data = data
-        
 
+    def read(self, readerFunction):
+        """Observes the data in the shared cell."""
+        self.beginRead()
+        result = readerFunction(self.data)
+        self.endRead()
+        return result
+
+    def write(self, writerFunction):
+        """Modifies the data in the shared cell."""
+        self.beginWrite()
+        result = writerFunction(self.data)
+        self.endWrite()
+        return result
