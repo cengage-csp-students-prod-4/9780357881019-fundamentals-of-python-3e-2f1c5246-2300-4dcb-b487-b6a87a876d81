@@ -9,7 +9,7 @@ errors.
 from socket import *
 from codecs import decode
 
-HOST = "localhost" 
+HOST = "localhost"
 PORT = 6000
 BUFSIZE = 1024
 ADDRESS = (HOST, PORT)
