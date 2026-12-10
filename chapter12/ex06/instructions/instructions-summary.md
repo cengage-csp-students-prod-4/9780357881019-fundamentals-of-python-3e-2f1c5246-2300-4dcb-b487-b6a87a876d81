@@ -31,8 +31,8 @@ Do not be concerned about synchronization problems in this project.
 <!--
 {
     "CopyExercise": {
-        "name": "Chapter 9, Exercise 04",
-        "copyTarget": "/chapter9/ex04/student/",
+        "name": "Chapter 10, Exercise 04",
+        "copyTarget": "/chapter10/ex04/student/",
         "pasteTarget": "/"
     }
 }
