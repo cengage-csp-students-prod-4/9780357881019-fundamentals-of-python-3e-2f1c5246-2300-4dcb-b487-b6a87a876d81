@@ -24,60 +24,97 @@ class ATMClient(EasyFrame):
         """Initialize the frame and connect to the server."""
         EasyFrame.__init__(self, title = "ATM")
         """Create and add the widgets to the window."""
-        # TODO: Create the user interface using the UI elements below.
-        # self.nameLabel()
-        # self.pinLabel()
-        # self.amountLabel()
-        # self.statusLabel()
-        # self.nameField()
-        # self.pinField()
-        # self.amountField()
-        # self.statusField()
-        # self.balanceButton
-        # self.depositButton()
+        self.nameLabel = self.addLabel(row = 0, column = 0,
+                                       text = "Name")
+        self.pinLabel = self.addLabel(row = 1, column = 0,
+                                      text = "Pin")
+        self.amountLabel = self.addLabel(row = 2, column = 0,
+                                         text = "Amount")
+        self.statusLabel = self.addLabel(row = 3, column = 0,
+                                         text = "Status")
+        self.nameField = self.addTextField(row = 0, column = 1,
+                                           text = "")
+        self.pinField = self.addTextField(row = 1, column = 1,
+                                          text = "")
+        self.amountField = self.addFloatField(row = 2, column = 1,
+                                              value = 0.0)
+        self.statusField = self.addTextField(row = 3, column = 1,
+                                             text = "",
+                                             state = "readonly")
+        self.balanceButton = self.addButton(row = 0, column = 2,
+                                            text = "Balance",
+                                            command = self.getBalance,
+                                            state = "disabled")
+        self.depositButton = self.addButton(row = 1, column = 2,
+                                            text = "Deposit",
+                                            command = self.deposit,
+                                            state = "disabled")
+        self.withdrawButton = self.addButton(row = 2, column = 2,
+                                             text = "Withdraw",
+                                             command = self.withdraw,
+                                             state = "disabled")
+        self.loginButton = self.addButton(row = 3, column = 2,
+                                          text = "Login",
+                                          command = self.login)
 
         """Connect to server and confirm connection"""
-        # Add your code here            
+        self.server = socket(AF_INET, SOCK_STREAM)
+        self.server.connect(ADDRESS)
+        self.statusField.setText(decode(self.server.recv(BUFSIZE), CODE))
+
+    def sendRequest(self, request):
+        """Sends a request to the server and returns its reply."""
+        self.server.send(bytes(request, CODE))
+        return decode(self.server.recv(BUFSIZE), CODE)
 
     def login(self):
         """Attempts to login the customer.  If successful,
         enables the buttons, including logout."""
-        # Add your code here
-        # TODO: Retrieve the user's login information
-        # TODO: Send the user's login credentials to the server with the LOGIN code
-        # TODO: Receive the server's response and handle appropriately
-        # Reply will be the empty string if login succeeds
-        
+        name = self.nameField.getText()
+        pin = self.pinField.getText()
+        if name == "" or pin == "":
+            self.statusField.setText("Enter a name and pin")
+            return
+        reply = self.sendRequest("LOGIN " + name + " " + pin)
+        if reply == "SUCCESS":
+            self.statusField.setText("Hello, " + name + "!")
+            self.balanceButton["state"] = "normal"
+            self.depositButton["state"] = "normal"
+            self.withdrawButton["state"] = "normal"
+            self.loginButton["text"] = "Logout"
+            self.loginButton["command"] = self.logout
+        else:
+            self.statusField.setText(reply)
+
     def logout(self):
         """Logs the customer out, clears the fields, disables the buttons, and enables login."""
-        # Add your code here
-        # TODO: Send the server the LOGOUT code
-        # TODO: Reset the interface so the user is denied access until they login again
-
+        reply = self.sendRequest("LOGOUT")
+        self.nameField.setText("")
+        self.pinField.setText("")
+        self.amountField.setNumber(0.0)
+        self.statusField.setText(reply)
+        self.balanceButton["state"] = "disabled"
+        self.depositButton["state"] = "disabled"
+        self.withdrawButton["state"] = "disabled"
+        self.loginButton["text"] = "Login"
+        self.loginButton["command"] = self.login
 
     def getBalance(self):
         """Displays the current balance in the status field."""
-        # Add your code here
-        # TODO: Send the server the BALANCE code
-        # TODO: Handle the server's response appropriately and update the statusField with the balance 
+        self.statusField.setText(self.sendRequest("BALANCE"))
 
     def deposit(self):
         """Attempts a deposit. If not successful, displays
         error message in statusfield; otherwise, announces
         success."""
-        # Add your code here
-        # TODO: Retrieve the amount the user wants to deposit into their account
-        # TODO: Send the deposit amount to the server using the DEPOSIT code
-        # TODO: Handle the server's response appropriately and update the statusField 
+        amount = self.amountField.getNumber()
+        self.statusField.setText(self.sendRequest("DEPOSIT " + str(amount)))
 
-        
     def withdraw(self):
         """Attempts a withdrawal. If not successful, displays error message in statusfield; otherwise, announces success."""
-        # Add your code here
-        # TODO: Retrieve the amount the user wants to withdraw. 
-        # TODO: Send the withdrawal amount to the server with the WITHDRAW code
-        # TODO: Handle the server's response appropriately and update the statusField 
-        
+        amount = self.amountField.getNumber()
+        self.statusField.setText(self.sendRequest("WITHDRAW " + str(amount)))
+
 def main(fileName = None):
     """Creates the bank with the optional file name,
     wraps the window around it, and opens the window.
