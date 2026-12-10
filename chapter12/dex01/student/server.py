@@ -18,5 +18,5 @@ HOST = "localhost"
 PORT = 5000
 BUFSIZE = 1024
 ADDRESS = (HOST, PORT)
-server = socket(AF_INET, SOCK_STREAM) # Create a socket
-server.connect(ADDRESS) # Connect it to a host
+client = socket(AF_INET, SOCK_STREAM) # Create a socket
+client.connect(ADDRESS) # Connect it to a host
