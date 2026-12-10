@@ -5,6 +5,7 @@ Programming Exercise 12.10
 This module defines the Transcript class.
 """
 
+
 class Transcript(object):
     """This class represents transcript of chat messages."""
 
