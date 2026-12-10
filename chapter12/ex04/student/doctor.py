@@ -12,14 +12,23 @@ class Doctor():
     HEDGES = ['Go on.', 'I would like to hear more about that.',
               'And what do you think about this?', 'Please continue.']
 
-    def __init__(self):
+    def __init__(self, name):
+        self.name = name
         self.history = []
 
+    def getName(self):
+        return self.name
+
     def greeting(self):
-        return 'Good morning, how can I help you today?'
+        if len(self.history) == 0:
+            return 'Good morning, ' + self.name + \
+                   ', how can I help you today?'
+        else:
+            return 'Welcome back, ' + self.name + \
+                   '. What would you like to talk about today?'
 
     def farewell(self):
-        return 'Have a nice day!'
+        return 'Have a nice day, ' + self.name + '!'
 
     def reply(self, sentence):
         choice = random.randint (1, 10)

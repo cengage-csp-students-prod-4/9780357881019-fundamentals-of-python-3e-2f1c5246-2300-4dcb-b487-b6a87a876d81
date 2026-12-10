@@ -23,7 +23,7 @@ class DoctorClient(EasyFrame):
         EasyFrame.__init__(self, title = "Doctor",
                            background = DoctorClient.COLOR)
         # Add the labels, fields, and button
-        self.drLabel = self.addLabel(text = "Want to connect?",
+        self.drLabel = self.addLabel(text = "Please enter your name to connect.",
                                      row = 0, column = 0,
                                      columnspan = 2,
                                      background = DoctorClient.COLOR)
@@ -45,22 +45,31 @@ class DoctorClient(EasyFrame):
     def sendReply(self):
         """Sends patient input to doctor, and receives
         and outputs doctor's reply."""
+        if self.sendBtn["state"] == "disabled":
+            return
         ptInput = self.ptField.getText()
         if ptInput != "":
             self.server.send(bytes(ptInput, CODE))
             drReply = decode(self.server.recv(BUFSIZE), CODE)
             if not drReply:
-                self.messageBox(message = "Doctor diconnected")
+                self.messageBox(message = "Doctor disconnected")
                 self.disconnect()
             else:
                 self.drLabel["text"] = drReply
                 self.ptField.setText("")
             
     def connect(self):
-        """Starts a new session with the doctor."""
+        """Starts a new session with the doctor.
+        Sends the patient's name to the client handler first."""
+        name = self.ptField.getText().strip()
+        if name == "":
+            self.messageBox(message = "Please enter your name first.")
+            return
         self.server = socket(AF_INET, SOCK_STREAM)
         self.server.connect(ADDRESS)
+        self.server.send(bytes(name, CODE))
         self.drLabel["text"] = decode(self.server.recv(BUFSIZE), CODE)
+        self.ptField.setText("")
         self.connectBtn["text"] = "Disconnect"
         self.connectBtn["command"] = self.disconnect
         self.sendBtn["state"] = "normal"
@@ -69,7 +78,7 @@ class DoctorClient(EasyFrame):
         """Ends the session with the doctor."""
         self.server.close()
         self.ptField.setText("")
-        self.drLabel["text"] = "Want to connect?"
+        self.drLabel["text"] = "Please enter your name to connect."
         self.connectBtn["text"] = "Connect"
         self.connectBtn["command"] = self.connect
         self.sendBtn["state"] = "disabled"
