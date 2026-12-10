@@ -51,16 +51,14 @@ class TimeServer(Thread):
         self.running = False
         self.join()
 
-
-def main():
-    """Starts the server and shuts it down when the user presses enter."""
-    print("Press enter to shut the server down.")
-    server = TimeServer()
-    server.start()
-    input()
-    print("Server shutting down.")
-    server.quit()
+    def main(self):
+        """Starts the server and shuts it down when the user presses enter."""
+        print("Press enter to shut the server down.")
+        self.start()
+        input()
+        print("Server shutting down.")
+        self.quit()
 
 
 if __name__ == "__main__":
-    main()
+    TimeServer().main()
